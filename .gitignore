@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+*.log
+.env*
+.DS_Store
+
+# Operator secrets and deployed-oracle params written by the CLI
+*.key
+oracle*.json
