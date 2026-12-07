@@ -1,0 +1,80 @@
+{
+  "name": "@louisinger/dia-oracle",
+  "version": "0.1.0",
+  "description": "DIA's BTC/USD price as an oracle output within Arkade: a client to read it in a contract, and a CLI to deploy, renew and migrate an oracle",
+  "keywords": [
+    "arkade",
+    "oracle",
+    "bitcoin",
+    "dia",
+    "price-feed"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/louisinger/oracle.git"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/cli.js"
+  ],
+  "bin": {
+    "dia-oracle": "bin/dia-oracle.mjs"
+  },
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./compile": {
+      "types": "./dist/src/compile.d.ts",
+      "default": "./dist/compile.js"
+    },
+    "./artifacts/dia_btc_usd_oracle.json": "./artifacts/dia_btc_usd_oracle.json",
+    "./contracts/*": "./contracts/*"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "artifacts/dia_btc_usd_oracle.json",
+    "contracts/*.ark"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build:contracts": "node scripts/build.mjs",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "test": "vitest run test/unit",
+    "test:e2e": "vitest run test/e2e",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "@scure/base": "^2.4.0"
+  },
+  "peerDependencies": {
+    "@arkade-os/sdk": "0.5.13",
+    "@arkade-os/compiler": "0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@arkade-os/compiler": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arkade-os/compiler": "0.1.0",
+    "@arkade-os/sdk": "0.5.13",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "packageManager": "pnpm@10.26.2"
+}

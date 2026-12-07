@@ -5,6 +5,8 @@ coverage/
 *.log
 .env*
 .DS_Store
+.vscode/
+bin/
 
 # Operator secrets and deployed-oracle params written by the CLI
 *.key
